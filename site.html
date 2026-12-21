@@ -286,7 +286,9 @@ footer .links a{text-decoration:none;color:var(--dim)}
 footer .links a:hover{color:var(--ink)}
 @media (max-width:820px){
   .adr{font-size:15px}
-  .filter{display:grid;grid-template-columns:repeat(3,1fr)}
+  .filter{justify-self:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .filter::-webkit-scrollbar{display:none}
+  .filter button{flex:none;white-space:nowrap}
   .art{height:min(47svh,400px)}
   .stage{top:4%;width:112%}
   .say{font-size:33px;white-space:nowrap;margin-bottom:6px}
@@ -613,6 +615,7 @@ FORM: десктоп — две колонки, фото прилипает; т�
   let crewAnim, crewShown = false;
   for (const b of $$('.filter button')) b.addEventListener('click', () => {
     $$('.filter button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    b.scrollIntoView?.({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
     $$('.filter').forEach(plate);
     const k = b.dataset.k, rows = $$('#crew li');
     const apply = () => rows.forEach(li => li.hidden = !!k && !li.dataset.k.split(' ').includes(k));
